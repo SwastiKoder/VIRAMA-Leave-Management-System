@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if is_admin %}
+    <h4 class="text-danger mb-2">Admin Dashboard</h4>
+    <p class="text-muted">
+        Manage and process leave requests submitted by employees.
+    </p>
+
+    <div class="mt-4">
+        <a href="/leaves/" class="btn btn-danger">
+            View Leave Requests
+        </a>
+    </div>
+
+{% else %}
+    <h4 class="text-success mb-2">Employee Dashboard</h4>
+    <p class="text-muted">
+        Submit leave requests and track their approval status.
+    </p>
+
+    <div class="mt-4">
+        <a href="/apply/" class="btn btn-success me-2">
+            Apply for Leave
+        </a>
+        <a href="/leaves/" class="btn btn-outline-secondary">
+            View My Requests
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}
